@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıp Kitabın İzinde - 4. Sınıf Türkçe Simülasyonu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Üst Bilgi ve İlerleme Çubuğu -->
+        <header id="top-bar">
+            <div class="title-area">
+                <span class="badge">4. Sınıf Türkçe</span>
+                <h1 id="scene-title">KAYIP KİTABIN İZİNDE</h1>
+            </div>
+            <div class="progress-steps">
+                <div class="step active" id="step-1" title="Giriş">1</div>
+                <div class="step" id="step-2" title="Görevler">2</div>
+                <div class="step" id="step-3" title="Kitap Seçimi">3</div>
+                <div class="step" id="step-4" title="Bilgi Kartı">4</div>
+                <div class="step" id="step-5" title="Kaynak Karşılaştırma">5</div>
+                <div class="step" id="step-6" title="Gerekçelendirme">6</div>
+                <div class="step" id="step-7" title="Tamamlandı">7</div>
+            </div>
+            <div class="controls">
+                <button id="btn-prev" class="icon-btn" title="Önceki Sahne" disabled>⬅️ Geri</button>
+                <button id="btn-tts" class="icon-btn" title="Sesli Dinle">🔊 Dinle</button>
+                <button id="btn-restart" class="icon-btn" title="Yeniden Başlat">🔄</button>
+            </div>
+        </header>
+
+        <!-- Ana Etkileşimli Sahne (Video + Tıklanabilir Katman) -->
+        <main id="stage">
+            <!-- Video Katmanı -->
+            <video id="scene-video" playsinline muted></video>
+            
+            <!-- Video yoksa veya yüklenemezse görünecek yedek kütüphane arka planı -->
+            <div id="fallback-bg">
+                <div class="library-decor">📚 Okul Kütüphanesi • Kitap Tanıtım Günü 📖</div>
+            </div>
+
+            <!-- Video Üzeri Tıklanabilir Etkileşim Katmanı (Hotspots & Kartlar) -->
+            <div id="interactive-overlay"></div>
+
+            <!-- Geri Bildirim (Doğru / Yanlış / İpucu) Penceresi -->
+            <div id="feedback-modal" class="hidden">
+                <div class="feedback-card" id="feedback-box">
+                    <div id="feedback-icon">💡</div>
+                    <h2 id="feedback-heading">Başlık</h2>
+                    <p id="feedback-text">Açıklama metni</p>
+                    <div id="feedback-actions"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Alt Rehber Karakter (Duru) Konuşma Alanı -->
+        <footer id="character-bar">
+            <div class="avatar-box">
+                <div class="avatar">👧🏻</div>
+                <span class="char-name">Duru</span>
+            </div>
+            <div class="dialogue-box">
+                <p id="duru-dialogue">Merhaba! Kütüphanemize hoş geldiniz.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
